@@ -10,7 +10,7 @@
  _C-compset_
    
        cd cime/scripts
-       ./create_newcase --case cmom_test --compset CMOM --res T62_g16 --walltime 00:30
+       ./create_newcase --case cmom_test --compset CMOM --res T62_t061 --run-unsupported --walltime 00:30
 
  _G-compset_
    
