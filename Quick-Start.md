@@ -27,7 +27,7 @@
 
 ## 4. Understanding files located in the run directory:
 
-The following table summarizes the main files associated with CESM/MOM6, which are located in the run directory (determined by xml variable RUNDIR followed by /run). Files termed 'IN' are required input files, while files termed 'OUT' appear after the model has been run: 
+The following table summarizes the main files associated with CESM/MOM6, which are located in the run directory (determined by xml variable RUNDIR). Files termed 'IN' are required input files, while files termed 'OUT' appear after the model has been run: 
 
 | Input file | i/o |  Contents |
 | ---------- | --- | -------- |
@@ -57,9 +57,9 @@ The following table summarizes the main files associated with CESM/MOM6, which a
 
    `#override KH = 800.0 ! set background Laplacian horizontal viscosity to 800.0 m^2/s` 
 
- Copy diag_table from RUNDIR/run into SourceMods/src.mom/. Edit this file by adding the following line to the list of monthly mean variables outputted in the native grid (i.e., below line `# ocean_month, native grid`):
+ Copy diag_table from RUNDIR into SourceMods/src.mom/. Edit this file by adding the following line to the list of monthly mean variables outputted in the native grid (i.e., below line `# ocean_month, native grid`):
 
 `"ocean_model","Khh","Khh","CASE.mom6.hm%4yr-%2mo","all","mean","none",2` Don't forget to replace CASE by your case name.
 
-Rerun the model (./case.submit). Now go to RUNDIR/run and verify that the above changes have been made by visualizing the variable that you just added (Khh) from file *.mom6.hm_0001_01.nc
+Rerun the model (./case.submit). Now go to RUNDIR and verify that the above changes have been made by visualizing the variable that you just added (Khh) from file *.mom6.hm_0001_01.nc
 
