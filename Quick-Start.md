@@ -3,7 +3,7 @@
        git clone https://github.com/alperaltuntas/cesm.git cesm2.mom6
        cd cesm2.mom6
        git checkout mom6
-       ./manage_externals/checkout_externals
+       ./manage_externals/checkout_externals mom cice cime fms cvmix
        
 ## 2. Create a new case:
        
