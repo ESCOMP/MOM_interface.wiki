@@ -10,12 +10,12 @@
  _C-compset_
    
        cd cime/scripts
-       ./create_newcase --case cmom_test --compset CMOM --res T62_t061 --run-unsupported --walltime 00:30
+       ./create_newcase --case cmom_test --compset CMOM --res T62_t061 --run-unsupported --walltime 00:30 —project NCGD0011
 
  _G-compset_
    
        cd cime/scripts
-       ./create_newcase --case gmom_test --compset 2000_DATM%NYF_SLND_CICE_MOM6_DROF%NYF_SGLC_SWAV --res T62_t061 --run-unsupported --walltime 00:30
+       ./create_newcase --case gmom_test --compset 2000_DATM%NYF_SLND_CICE_MOM6_DROF%NYF_SGLC_SWAV --res T62_t061 --run-unsupported --walltime 00:30 —project NCGD0011
 
 ## 3. Set up, build, and run the case:       
  
