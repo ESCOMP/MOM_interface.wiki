@@ -6,7 +6,9 @@
        ./manage_externals/checkout_externals mom cice cime fms cvmix
        
 ## 2. Create a new case:
-       
+
+Two choices of compsets are presented below, please choose one them. Regardless of your choice, make sure to add the appropriate project code when creating a new case.
+
  _C-compset_
    
        cd cime/scripts
@@ -40,10 +42,9 @@ The following table summarizes the main files associated with CESM/MOM6, which a
 | MOM_parameter_doc.layout | OUT | Records all the run-time parameters that are associated with the parallelization. These parameters are computational and do not affect the numerical solution. | ? |
 | available_diags | OUT | a list of available diagnostics for this particular configuration. | ? |
 | ocean.stats.* | OUT | are ascii and netCDF files with a few key statistics/metrics used for bitwise regression testing by the core-MOM6 team.| ? |
-| ocean.stats.* | OUT | are ascii and netCDF files with a few key statistics/metrics used for bitwise regression testing by the core-MOM6 team.| ? |
 | MOM_IC.nc | OUT | file containing the ocean initial conditions.| ? |
 | ocean_geometry.nc | OUT | file describing the topography, Coriolis parameter, grid locations and various other fixed fields from the ocean grid.| ? |
-| Vertical_coordinate.nc | OUT | file describing the variables associated with the vertical coordinate|
+| Vertical_coordinate.nc | OUT | file describing the variables associated with the vertical coordinate| ? |
 | *.mom6.static.nc | OUT | file describing static variables of the ocean model (e.g., geolon, area, wet, etc). These variables are defined in the diag_table.| ? |
 | *.mom6.sfc_\*.nc | OUT | file showing daily means of surface variables of the ocean model (e.g., SST, SSS, SSU, etc). These variables are defined in the diag_table.| ? |
 | *.mom6.frc_\*.nc | OUT | file showing daily means of forcing fields of the ocean model (e.g., taux, sensible, evap, etc). These variables are defined in the diag_table.| ? |
