@@ -19,6 +19,7 @@ Two choices of compsets are presented below, please choose one them. Regardless 
        cd cime/scripts
        ./create_newcase --case gmom_test --compset 2000_DATM%NYF_SLND_CICE_MOM6_DROF%NYF_SGLC_SWAV --res T62_t061 --run-unsupported --walltime 00:30:00 --project NCGD0011
 
+By default, `create_newcase` uses the MCT driver. To use the NUOPC driver instead, add the following argument: `--driver nuopc`.
 ## 3. Set up, build, and run the case:       
  
        cd ?mom_test
