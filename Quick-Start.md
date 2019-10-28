@@ -4,6 +4,7 @@
        git clone https://github.com/ESCOMP/CESM.git cesm2_2_alpha04b
        cd cesm2_2_alpha04b
        git checkout cesm2_2_alpha04b
+       ./manage_externals/checkout_externals -o
 
 ### 1.2. Update CMEPS driver in cesm2_2_alpha04b. 
 *This step is needed to work with the NUOPC caps.*
