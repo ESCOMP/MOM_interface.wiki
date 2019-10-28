@@ -1,9 +1,24 @@
 ## 1. Check out CESM2+MOM6:
 
-       git clone https://github.com/gustavo-marques/cesm.git cesm2.mom6
-       cd cesm2.mom6
-       git checkout mom6_mct_nuopc
-       ./manage_externals/checkout_externals mom cice cime fms cvmix marbl
+### 1.1. Check out CESM (cesm2_2_alpha04b tag):
+       git clone https://github.com/ESCOMP/CESM.git cesm2_2_alpha04b
+       cd cesm2_2_alpha04b
+       git checkout cesm2_2_alpha04b
+
+### 1.2. Update CMEPS driver in cesm2_2_alpha04b. 
+*This step is needed to work with the NUOPC caps.*
+
+In a text editor, open the following file:
+
+       Externals_cime.cfg
+
+And, change the second line (```hash = 471ac52```) as follows:
+
+       hash = 7aacca5
+
+### 1.3. Check out all CESM components:
+
+       ./manage_externals/checkout_externals -o
        
 ## 2. Create a new case:
 
