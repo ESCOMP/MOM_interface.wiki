@@ -1,3 +1,5 @@
+
+
 ***Downloading CESM with MOM6:***
 ```
 git clone -b cesm2_2_alpha04d_mom6 https://github.com/ESCOMP/CESM.git
@@ -5,7 +7,8 @@ cd CESM/
 ./manage_externals/checkout_externals -o
 ```
 
-***Creating and running a MOM6 case:***
+***Creating and running a MOM6 case:*** 
+Below is an example of how to run an ocean-only MOM6 case within the CESM framework.
 ```
 CESM/cime/scripts/create_newcase --run-unsupported --res T62_t061 --compset CMOM --case c.T62_t061.001
 cd c.T62_t061.001
@@ -13,3 +16,6 @@ cd c.T62_t061.001
 ./case.build
 ./case.submit
 ```
+---
+- More information on working with MOM6 in CESM: [Detailed Instructions](Detailed-Instructions)
+- All available component sets and grids: [What's Available](What's-Available)
