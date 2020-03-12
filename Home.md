@@ -2,12 +2,12 @@
 
 Welcome to the MOM6+CESM User Manual! This document describes how to use MOM6 within the CESM framework. MOM6 is the provisional ocean component of CESM 3, a future version of NCAR's climate model. Currently, In CESM 2.2, MOM6 is available as an *optional* ocean component along with the primary ocean component POP2.
 
-***Contents***
+***Contents:***
 
-- [**Quickstart**](../Quickstart)
+- [**Quickstart**](Quickstart)
 - [Detailed Instructions](../Detailed-Instructions)
 - [What's Available](../What's-Available)
-- [Contributing](../Contributing)
+- [Contributing](https://github.com/ESCOMP/MOM_interface/wiki/Contributing)
 
 ---------
 
