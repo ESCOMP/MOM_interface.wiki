@@ -5,9 +5,10 @@ Welcome to the MOM6+CESM User Manual! This document describes how to use MOM6 wi
 ***Contents:***
 
 - [**Quickstart**](Quickstart)
-- [Detailed Instructions](../Detailed-Instructions)
-- [What's Available](../What's-Available)
-- [Contributing](https://github.com/ESCOMP/MOM_interface/wiki/Contributing)
+- [Detailed Instructions](Detailed-Instructions)
+- [What's Available](What's-Available)
+- [Resources](Resources)
+- [Contributing](Contributing)
 
 ---------
 
