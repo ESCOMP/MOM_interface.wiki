@@ -1,29 +1,16 @@
 # User Manual: MOM6 in CESM
 
-Welcome to the MOM6+CESM User Manual!
+Welcome to the MOM6+CESM User Manual! This document describes how to use MOM6 within the CESM framework. MOM6 is the provisional ocean component of CESM 3, a future version of NCAR's climate model. Currently, In CESM 2.2, MOM6 is available as an *optional* ocean component along with the primary ocean component POP2.
 
-- [Quickstart](Quickstart)
-- [Detailed Instructions](Detailed Instructions)
+***Contents***
 
-## Quickstart
-
-***Downloading CESM with MOM6:***
-```
-git clone -b cesm2_2_alpha04d_mom6 https://github.com/ESCOMP/CESM.git
-cd CESM/
-./manage_externals/checkout_externals -o
-```
-
-***Creating and running a MOM6 case:***
-```
-CESM/cime/scripts/create_newcase --run-unsupported --res T62_t061 --compset CMOM --case c.T62_t061.001
-cd c.T62_t061.001
-./case.setup
-./case.build
-./case.submit
-```
-
-Note: All available MOM6 resolutions and component sets (compsets) are provided in the following page: [TODO]
+- [**Quickstart**](../Quickstart)
+- [Detailed Instructions](../Detailed-Instructions)
+- [What's Available](../What's-Available)
+- [Contributing](../Contributing)
 
 ---------
-For more information on running CESM, check out the following quickstart guide: https://escomp.github.io/CESM/release-cesm2/
+
+***Useful links:***
+- GFDL's MOM6 documentation: https://mom6.readthedocs.io/en/dev-gfdl/index.html
+- CESM quickstart: https://escomp.github.io/CESM/release-cesm2/
