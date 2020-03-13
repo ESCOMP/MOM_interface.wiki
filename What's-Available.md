@@ -8,11 +8,12 @@
 
 ### Resolutions:
 
-`[ATMGRID]_[OCNGRID]`
+- `[ATMGRID]_[OCNGRID]`
 
-where
- `[ATMGRID]` is `T62`, `TL319`, or `f09` for CORE2-forced, JRA-forced, or fully coupled compsets, respectively, and 
- `[OCNGRID]` is `t061`, `g16`, or `t025` for `tx0.66v1`, `gx1v6`, or `tx0.25`, respectively. 
+  where
+   `[ATMGRID]` is `T62`, `TL319`, or `f09` for CORE2-forced, JRA-forced, or fully coupled compsets, respectively, 
+  and 
+   `[OCNGRID]` is `t061`, `g16`, or `t025` for `tx0.66v1`, `gx1v6`, or `tx0.25`, respectively. 
 
 ### Component sets:
 | Compset | Active Components | Forcing | Compatible Resolutions |
@@ -30,12 +31,12 @@ where
  - NUOPC: The future CESM driver. Currently supports all MOM6 compsets, except BMOM.
 
 ### Machines:
-Within CESM, MOM6 is routinely tested on following NCAR machines:
+Within the CESM framework, MOM6 is routinely tested on following NCAR machines:
  - cheyenne (CISL)
  - hobart (CGD)
  - izumi (unified)
 
 ### Compilers:
-Within CESM, MOM6 is routinely tested with the following compilers:
+Within the CESM framework, MOM6 is routinely tested with the following compilers:
  - Intel 19
  - GNU 8.3
