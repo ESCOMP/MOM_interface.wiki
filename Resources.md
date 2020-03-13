@@ -1,3 +1,11 @@
+# Repository Structure
+
+- **ESCOMP/MOM_interface**: A git repository maintained by CGD-OS at NCAR to establish CIME compatibility for MOM6 and to interface the core MOM6 source code with CESM. The `MOM_RPS` module that controls runtime parameters and out-of-the-box MOM6 configurations is located in `MOM_interface`. This repository encapsulates the core MOM6 repository through the `manage_externals` mechanism, and is included in the main CESM repository, again, via the `manage_externals` mechanism.
+
+- **NCAR/MOM6**: NCAR's fork of the core MOM6 repository. This codebase is shared with the rest of the MOM6 community and is synchronized with GFDL's main MOM6 fork via routine pull requests.
+
+![](https://raw.githubusercontent.com/wiki/ESCOMP/MOM_interface/images/MOM6repo.png)
+
 # Understanding files located in the run directory:
 
 The following table summarizes the main files associated with CESM/MOM6, which are located in the run directory (determined by xml variable RUNDIR). Files termed 'IN' are required input files, while files termed 'OUT' appear after the model has been run: 
