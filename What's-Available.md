@@ -1,10 +1,11 @@
 ## What's available
 
 ### Grids:
-
-- `tx0.66v1` (workhorse): tripolar, 0.66-degree grid developed for MOM6+CESM.
-- `gx1v6` (testing only): dipole, 1-degree grid inherited from POP2.
-- `tx0.25v1` (testing only): tripolar, 0.25-degree grid from the MOM6 community.
+| Grid Name | Purpose | NI x NJ | Description |
+|-|-|-|-|
+| `tx0.66v1` | workhorse | 540 x 458 | tripolar, 0.66-degree grid developed for MOM6+CESM. |
+| `gx1v6` | testing only | 320 x 384 | dipole, 1-degree grid inherited from POP2. |
+| `tx0.25v1` | testing only | 1440 x 1080 | tripolar, 0.25-degree grid from the MOM6 community. |
 
 ### Resolutions:
 
