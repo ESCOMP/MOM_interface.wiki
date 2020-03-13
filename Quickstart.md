@@ -1,10 +1,9 @@
 
 
-***Downloading CESM with MOM6:***
+***Downloading CESM with MOM6:*** Clone the CESM Github repository and check out the components, including MOM6, as follows. 
 ```
 git clone -b cesm2_2_alpha04d_mom6 https://github.com/ESCOMP/CESM.git
-cd CESM/
-./manage_externals/checkout_externals -o
+(cd CESM/; ./manage_externals/checkout_externals -o)
 ```
 
 ***Creating and running a MOM6 case:*** 
@@ -16,6 +15,5 @@ cd c.T62_t061.001
 ./case.build
 ./case.submit
 ```
----
 - More information on working with MOM6 in CESM: [Detailed Instructions](Detailed-Instructions)
 - All available component sets and grids: [What's Available](What's-Available)
