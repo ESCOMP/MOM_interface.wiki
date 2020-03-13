@@ -97,7 +97,7 @@ See the following instructions for more information on how to download CESM: htt
   ```
   If the short term archiver is turned off, the output files are located in your case run directory along with the input files. 
 
-  **Note:** Check out the following section to get more information on MOM6 input and output files: [Understanding files located in the run directory](../Resources#understanding-files-located-in-the-run-directory)
+  **Note:** Check out the following section to get more information on MOM6 input and output files: [Understanding files located in the run directory](Resources#understanding-files-located-in-the-run-directory)
 
 # 4. Customizing MOM6 cases:
 
@@ -166,7 +166,7 @@ The syntax of `user_nl_mom` entries is as follows:
 
 ## 4.3 SourceMods
 
-**Warning**: This mechanism is for development purposes only. End users are strongly advised to use `user_nl_mom` for changing runtime parameters. Note, however, that currently the only mechanism for low-level control of diagnostics is via `SourceMods`. For high-level control of diagnostics, see [xmlchange](41-xmlchange).
+**Warning**: This mechanism is for development purposes only. End users are strongly advised to use `user_nl_mom` for changing runtime parameters. Note, however, that currently the only mechanism for low-level control of diagnostics is via `SourceMods`. For high-level control of diagnostics, see [xmlchange](Detailed-Instructions#141-xmlchange).
 
 You can place your own versions of the following four MOM6 runtime input files in `SourceMod/src.mom` to override out-of-the-box CESM configuration:
  - MOM_input
