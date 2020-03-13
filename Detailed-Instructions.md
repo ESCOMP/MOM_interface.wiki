@@ -4,7 +4,7 @@
 
 [2. Creating a MOM6 case](Detailed-Instructions#2-creating-a-mom6-case)
 
-[3. Running a MOM6 case](Detailed-Instructions#3-running-a-mom6-case)
+[3. Running a MOM6 case](Detailed-Instructions#3-running-mom6-cases)
 
 [4. Customizing MOM6 cases](Detailed-Instructions#4-customizing-mom6-cases)
 
@@ -28,7 +28,7 @@ MOM6 is an *optional* ocean component in CESM 2.2, along with the primary ocean 
 
 See the following instructions for more information on how to download CESM: https://escomp.github.io/CESM/release-cesm2/downloading_cesm.html
 
-# 2. Creating and running a MOM6 case in CESM:
+# 2. Creating a MOM6 case:
 
 - Run CESM's ```create_newcase``` script to create a MOM6 case instance. The script expects the following three required arguments: `--compset`, `--res`, and `--case`. As the names suggest, `--compset` and `--res` arguments are to specify the component set and the model resolution, respectively. (See [Table: Available compsets and resolutions](table-available-compsets-and-resolutions) below for a full list of available MOM6 compsets and resolutions.) The third argument, `--case`, specifies the name of the case to be created. In the below example, we happen to name our case `c.e22.CMOM.T62_t061.001`, Although any case name is acceptable, users are advised to adhere to [CESM naming conventions](http://www.cesm.ucar.edu/models/cesm2/naming_conventions.html#casenames).  Additionally, for MOM6 cases, users need to provide the `--run-unsupported` flag since MOM6 compsets are currently experimental.
 
@@ -81,6 +81,12 @@ See the following instructions for more information on how to download CESM: htt
   ./case.submit
   ```
 
+  ***Locating input and output files:***
+- `MOM_RPS` module in CESM stages and places all runtime MOM6 parameter files in the run directory (`RUNDIR`). Query your run directory as follows:
+  ```
+  ./xmlquery RUNDIR
+  ```
+
 - Once the run finishes, you can access the output files in the short term archive directory if short term archiving is turned on. To find out whether short term archiving is on, run the following command in your case root.
   ```
   ./xmlquery DOUT_S
@@ -89,12 +95,9 @@ See the following instructions for more information on how to download CESM: htt
   ```
   ./xmlquery DOUT_S_ROOT
   ```
-  If the short term archiver is turned off, the output files are located in your case run directory (`RUNDIR`) along with the input files. Query your run directory as follows:
-  ```
-  ./xmlquery RUNDIR
-  ```
+  If the short term archiver is turned off, the output files are located in your case run directory along with the input files. 
 
-  **Note:** Check out the following section to get more information on MOM6 input and output files: [Understanding files located in the run directory](Resources#understanding-files-located-in-the-run-directory)
+  **Note:** Check out the following section to get more information on MOM6 input and output files: [Understanding files located in the run directory](../Resources#understanding-files-located-in-the-run-directory)
 
 # 4. Customizing MOM6 cases:
 
@@ -106,7 +109,7 @@ The available mechanisms for customizing MOM6 cases within CESM are:
 
 ## 4.1 xmlchange
 
-- Users can control some general case variables defined in case *.xml files using the `xmlchange` tool in the case root. This variables usually define general, model-agnostic settings. Some examples:
+- Users can control some general case variables defined in case *.xml files using the `xmlchange` tool in the case root. The variables that can be changed via `xmlchange` usually correspond to general, component-agnostic settings. Some examples:
   ```
   ./xmlchange DOUT_S=FALSE       # Turn off short term archiving
   ./xmlchange STOP_OPTION=nmonth 
@@ -130,22 +133,49 @@ The available mechanisms for customizing MOM6 cases within CESM are:
   ./xmlchange OCN_DIAG_SECTIONS=FALSE
   ```
 
+  The current value of any xml variable may be checked via `xmlquery`, e.g.:
+  ```
+  ./xmlquery NTASKS_OCN
+  ```
+
 ## 4.2 user_nl_mom
 
-  
+  Users can override out-of-the-box MOM6 runtime parameters via the `user_nl_mom` file located in the case root. An empty `user_nl_mom` file gets created when the user runs the `./case.setup` script. If users add entries in this file, `MOM_RPS` module in CESM creates a corresponding `MOM_override` file in the run directory. While this `MOM_override` file is the actual input file to be read by MOM6, any changes made in this file will be overriden by the `MOM_RPS` module. Thus, all parameter changes must be specified via `user_nl_mom` (or via SourceMods).
 
+The syntax of `user_nl_mom` entries is as follows:
+  ```
+  ! some optional comment line here
+  VARNAME = NEWVAL
+  ```
 
+  Examples:
+  ```
+  DT = 900.0
+  DT_THERM = 1800.0
+  ```
 
+  If the parameter to be overridden belongs to a module, e.g., `KPP`, the change is specified as follows. Example:
+  ```
+  KPP%
+  MATCH_TECHNIQUE = MatchGradient
+  %KPP
+  ```
+  **Note:** Unlike original MOM input files, `user_nl_mom` does not require `#override` keyword. `MOM_RPS` module adds this keyword in automatically generated `MOM_override` file if needed.
 
-# Modifying run-time parameters and adding new available diagnostics:
+ To check out the out-of-the-box MOM6 parameter values in CESM, run `./case.setup` and `./preview_namelist` commands. This will create the `MOM_input` file in the run directory. This file contains 
 
-  Go to the CASEROOT and create file SourceMods/src.mom/MOM_override. Add the following line to this file:  
+## 4.3 SourceMods
 
-   `#override KH = 800.0 ! set background Laplacian horizontal viscosity to 800.0 m^2/s` 
+**Warning**: This mechanism is for development purposes only. End users are strongly advised to use `user_nl_mom` for changing runtime parameters. Note, however, that currently the only mechanism for low-level control of diagnostics is via `SourceMods`. For high-level control of diagnostics, see [xmlchange](41-xmlchange).
 
- Copy diag_table from RUNDIR into SourceMods/src.mom/. Edit this file by adding the following line to the list of monthly mean variables outputted in the native grid (i.e., below line `# ocean_month, native grid`):
+You can place your own versions of the following four MOM6 runtime input files in `SourceMod/src.mom` to override out-of-the-box CESM configuration:
+ - MOM_input
+ - MOM_override
+ - diag_table
+ - input.nml
 
-`"ocean_model","Khh","Khh","CASE.mom6.hm%4yr-%2mo","all","mean","none",2` Don't forget to replace CASE by your case name.
+ **Note:** You can run `./case.setup` and `./preview_namelist` commands to generate out-of-the-box versions of these files in the run directory. You can then copy them into`SourceMod/src.mom` and edit them.
 
-Rerun the model (./case.submit). Now go to RUNDIR and verify that the above changes have been made by visualizing the variable that you just added (Khh) from file *.mom6.hm_0001_01.nc
+ See GFDL's MOM6 documentation for more information on how to prepare/edit `MOM_input`, `MOM_override`, and `input.nml`: https://mom6.readthedocs.io/en/dev-gfdl/api/generated/pages/Runtime_parameter_system.html
 
+ Also see the following documentation on how to prepare/edit `diag_table`: https://mom6.readthedocs.io/en/dev-gfdl/api/generated/pages/Diagnostics.html
