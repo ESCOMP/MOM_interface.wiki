@@ -1,8 +1,15 @@
 # Repository Structure
 
-- **ESCOMP/MOM_interface**: A git repository maintained by CGD-OS at NCAR to establish CIME compatibility for MOM6 and to interface the core MOM6 source code with CESM. The `MOM_RPS` module that controls runtime parameters and out-of-the-box MOM6 configurations is located in `MOM_interface`. This repository encapsulates the core MOM6 repository through the `manage_externals` mechanism, and is included in the main CESM repository, again, via the `manage_externals` mechanism.
+To couple MOM6 and CESM, we maintain and incorporate two repositories in CESM: **MOM6** and **MOM_interface**. While the former is the core MOM6 source code that implements the model, the latter encapsulates the core MOM6 repository and facilitates an interface between MOM6 and CESM. This hierarchical repository organization allows us to separate concerns and streamline the implementation of CESM-specific parameterization choices, test suites, tools, and mechanisms without interfering with the core MOM6 repository shared with the greater MOM6 community.
 
-- **NCAR/MOM6**: NCAR's fork of the core MOM6 repository. This codebase is shared with the rest of the MOM6 community and is synchronized with GFDL's main MOM6 fork via routine pull requests.
+- **MOM6**: https://github.com/NCAR/MOM6.git
+
+  NCAR's fork of the core MOM6 repository. This codebase is shared with the rest of the MOM6 community and is synchronized with GFDL's main MOM6 fork via routine pull requests. In addition to the common model source code, all model caps (drivers) used by various coupling frameworks, including CESM's MCT and NUOPC caps, are implemented in this core repository.
+
+- **MOM_interface**: https://github.com/ESCOMP/MOM_interface.git
+
+  A repository to establish CIME compatibility for MOM6 and to interface the core MOM6 source code with CESM. CESM-specific parameterization choices, test suites, tools, and mechanisms are maintained in this repository. The `MOM_RPS` module that controls runtime parameters and out-of-the-box MOM6 configurations is also implemented in `MOM_interface`. This repository encapsulates the core MOM6 repository via the `manage_externals` mechanism. `MOM_interface` itself is included in the main CESM repository, again, via the `manage_externals` mechanism.
+
 
 ![](https://raw.githubusercontent.com/wiki/ESCOMP/MOM_interface/images/MOM6repo.png)
 
