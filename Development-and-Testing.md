@@ -1,8 +1,8 @@
 ### Contents
-- Review of the repository organization
-- Testing Overview
-- Development and testing workflow
-- Tagging workflow
+- [1. Review of the repository organization](Development-and-Testing#1-review-of-the-repository-organization)
+- [2. Testing Overview](Development-and-Testing#2-testing-overview)
+- [3. Development and testing workflow](Development-and-Testing#3-development-and-testing-workflow)
+- [4. Tagging workflow](Development-and-Testing#4-tagging-workflow)
 
 # 1. Review of the repository organization
 
@@ -53,7 +53,7 @@ The following are the five steps of the development workflow for NCAR's MOM6 and
 
 **Note**: **When to create a baseline?** Developers need to create a new baseline only after an answer changing commit gets introduced in MOM6 or MOM_interface. An old baseline may be re-used if an answer changing commit was not introduced since the time it was generated. 
 
-After having checked out the latest MOM_interface and MOM6 branches, you can create a baseline for `aux_mom` and/or `pr_mom` test suites using the `create_test` script of CESM. (Refer to [Testing Overview](Development-and-Testing-Workflow#2-testing-overview) section to determine which test suite to use.)
+After having checked out the latest MOM_interface and MOM6 branches, you can create a baseline for `aux_mom` and/or `pr_mom` test suites using the `create_test` script of CESM. (Refer to [Testing Overview](Development-and-Testing#2-testing-overview) section to determine which test suite to use.)
 
  - To create an `aux_mom` baseline on cheyenne, for example, run the following command. Make sure to change `[YOUR-TEST-ROOT]` and `[YOUR-BASELINE_ROOT]` in the below command with a test root path and a baseline root path of your choice. You will need to specify a new test root and a baseline root each time you create a new baseline. Therefore, it is advisable to create a *tests* and a *baselines* directories, possibly in your scratch space, since these can take large disk space and may need to be recreated once or twice a month. 
   ```
