@@ -7,7 +7,7 @@ This document describes how to use MOM6 within the CESM framework. MOM6 is the p
 - [**Quickstart**](Quickstart)
 - [Detailed Instructions](Detailed-Instructions)
 - [What's Available](What's-Available)
-- [Resources](Resources)
+- [Development and Testing](Development-and-Testing)
 - [Contributing](Contributing)
 
 ---------
