@@ -107,7 +107,7 @@ After having checked out the latest MOM_interface and MOM6 branches, you can cre
   ```
   qcmd -- CESM/cime/scripts/create_test --xml-category aux_mom --xml-machine cheyenne --test-root [YOUR-TEST-ROOT] --compare [YOUR-BASELINE_ROOT]
   ```
-- Once the tool finishes creating, building and submitting all the tests within the test suite, you can again check out the status of all the tests by running `cs.status` tool placed in your test root. For the `ERI.T62_t061.GMOM` test, for example, the printed out status message should look like this:
+- Once the tool finishes creating, building and submitting all the tests within the test suite, you can again check out the status of all the tests by running the most recent `cs.status` tool placed in your test root. For the `ERI.T62_t061.GMOM` test, for example, the printed out status message should look like this:
   ```
   ERI.T62_t061.GMOM.cheyenne_intel (Overall: PASS) details:
     PASS ERI.T62_t061.GMOM.cheyenne_intel CREATE_NEWCASE
