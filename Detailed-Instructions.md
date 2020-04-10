@@ -81,6 +81,12 @@ See the following instructions for more information on how to download CESM: htt
   ./case.submit
   ```
 
+- **Note** for fully coupled (**BMOM**) compsets only: run the following command after setting up the case and before building it:
+
+  ```
+  ./xmlchange CLM_BLDNML_OPTS="-bgc bgc -crop -no-chk_res"
+  ```
+
   ***Locating input and output files:***
 - `MOM_RPS` module in CESM stages and places all runtime MOM6 parameter files in the run directory (`RUNDIR`). Query your run directory as follows:
   ```
