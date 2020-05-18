@@ -51,7 +51,9 @@ The following are the five steps of the development workflow for NCAR's MOM6 and
 
 ## Step 2: Create a test baseline
 
-**Note**: **When to create a baseline?** Developers need to create a new baseline only after an answer changing commit gets introduced in MOM6 or MOM_interface. An old baseline may be re-used if an answer changing commit was not introduced since the time it was generated. 
+**What is a baseline?** A CESM baseline is a collection of model input parameter files and output history files.  CESM testing tool may be instructed to generate baseline while running a test suite. Baselines are generated and maintained in order to diagnose and track any changes that may be introduced in the model input and/or solutions as a result of code changes.
+
+**When to create a baseline?** Developers need to create a new baseline only after an answer changing commit gets introduced in MOM6 or MOM_interface. An old baseline may be re-used if an answer changing commit was not introduced since the time it was generated. 
 
 After having checked out the latest MOM_interface and MOM6 branches, you can create a baseline for `aux_mom` and/or `pr_mom` test suites using the `create_test` script of CESM. (Refer to [Testing Overview](Development-and-Testing#2-testing-overview) section to determine which test suite to use.)
 
