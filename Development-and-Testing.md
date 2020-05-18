@@ -124,7 +124,7 @@ After having checked out the latest MOM_interface and MOM6 branches, you can cre
     PASS ERI.T62_t061.GMOM.cheyenne_intel MEMLEAK
     PASS ERI.T62_t061.GMOM.cheyenne_intel SHORT_TERM_ARCHIVER
   ```
-  Notice above that the `COMPARE` phase is replaced with the `BASELINE` phase whose status indicates whether the results of the new test run is bitwise identical to the results of the baseline run. If no answer changes are expected, this phase must pass.
+  Notice above that the `GENERATE` phase is replaced with the `BASELINE` phase whose status indicates whether the results of the new test run is bitwise identical to the results of the baseline run. If no answer changes are expected, this phase must pass.
 
 ## Step 5: Submit a pull request
 
