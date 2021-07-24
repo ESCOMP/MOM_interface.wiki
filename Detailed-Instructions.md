@@ -14,11 +14,11 @@
 
 *Prerequisite:* Make sure that CESM 2.0+ is already ported to your machine.
 
-MOM6 is an *optional* ocean component in CESM 2.2, along with the primary ocean component POP2. The following instructions describe how to download CESM2.2 with MOM6. 
+MOM6 is an *optional* ocean component in CESM 2.2 and CESM 2.3, along with the primary ocean component POP2. The following instructions describe how to download a beta version of CESM2.3 with MOM6. 
 
-- Clone the CESM Github repository as follows. The specific tag below (```cesm2.2_mom6_201113```) includes MOM6 as an optional component.
+- Clone the CESM Github repository as follows. The specific CESM tag below includes MOM6 as an optional component.
   ```
-  git clone -b cesm2.2_mom6_201113 https://github.com/alperaltuntas/CESM.git
+  git clone -b cesm2_3_beta04 https://github.com/alperaltuntas/CESM.git
   ```
 
 - After having cloned CESM, run the ```checkout_externals``` script to download all the individual components. Note that `-o` flag instructs ```checkout_externals``` to download also the optional components including MOM6.
