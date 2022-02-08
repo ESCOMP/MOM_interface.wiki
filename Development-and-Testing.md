@@ -137,3 +137,50 @@ After having checked out the latest MOM_interface and MOM6 branches, you can cre
 # 4. Tagging workflow
 
   [TODO: further describe how to tag MOM6 and MOM_interface]
+
+# Appendix
+
+## A. Adding a new MOM input file:
+
+A new MOM6 input file may be added within CESM as follows:
+
+1. If your file is of type NetCDF4, convert it to cdf5.
+
+2. Make sure to add a timestamp to the file name, e.g., `ocean_hgrid_180829.nc`.
+
+3. Copy the input file to an appropriate subdirectory within your local input data directory, i.e., `DIN_LOC_ROOT`. On glade, this is `/glade/p/cesmdata/cseg/inputdata`.
+
+4. Add the filename entry to `param_templates/MOM_input.yaml` file. For example, the following is the grid file entry in `MOM_input.yaml`:
+
+```
+    GRID_FILE:
+        description: |
+            "Name of the file from which to read horizontal grid data."
+        datatype: string
+        value:
+            $OCN_GRID == "gx1v6": "ocean_hgrid.nc"
+            $OCN_GRID == "tx0.66v1": "ocean_hgrid_180829.nc"
+            $OCN_GRID == "tx0.25v1": "ocean_hgrid.nc"
+```
+
+5. Add an entry to `param_templates/input_data_list.yaml` file. This is to make sure that CESM automatically downloads the file from the SVN inputdata repository if it is missing in the local inputdata directory of another machine. For example, the following is the grid file entry in `input_data_list.yaml`:
+
+```
+    ocean_hgrid:
+        $OCN_GRID == "gx1v6":    "${INPUTDIR}/ocean_hgrid.nc"
+        $OCN_GRID == "tx0.66v1": "${INPUTDIR}/ocean_hgrid_180829.nc"
+        $OCN_GRID == "tx0.25v1": "${INPUTDIR}/ocean_hgrid.nc"
+```
+
+6. Within the `param_templates` directory, run the `./yaml_to_json.py` script so as to propagate your yaml file changes to the corresponding json files.
+
+7. Test your changes by running a test case and confirm the file gets read in by MOM6.
+
+8. If the test is successful, import your new input file to the CESM SVN inputdata repository. On glade, this can be done by running the `./rimport` tool. To import a single file, you can run the following commands:
+
+```
+cd /glade/p/cesmdata/cseg/inputdata
+./rimport -file [PATH-TO-NEW-FILE]
+```
+
+9. Test your changes on a different machine, e.g., on hobart. This is to make sure that the file was imported to the SVN repositoty correctly, and that CIME can succesfully download it on a new machine.
