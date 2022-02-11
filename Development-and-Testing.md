@@ -172,6 +172,8 @@ A new MOM6 input file may be added within CESM as follows:
         $OCN_GRID == "tx0.25v1": "${INPUTDIR}/ocean_hgrid.nc"
 ```
 
+Note the entry identifier, which is `ocean_hgrid` in the above example, can be any arbitrary (but unique) name.
+
 6. Within the `param_templates` directory, run the `./yaml_to_json.py` script so as to propagate your yaml file changes to the corresponding json files.
 
 7. Test your changes by running a test case and confirm the file gets read in by MOM6.
