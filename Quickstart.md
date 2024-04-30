@@ -9,7 +9,7 @@ git clone -b cesm2_3_alpha17d https://github.com/ESCOMP/CESM.git
 ***Creating and running a MOM6 case:*** 
 Below is an example of how to run an ocean-only MOM6 case within the CESM framework.
 ```
-CESM/cime/scripts/create_newcase --run-unsupported --res TL319_t232 --compset CMOM --case c.TL319_t232.001
+CESM/cime/scripts/create_newcase --run-unsupported --res TL319_t232 --compset CMOM_JRA --case c.TL319_t232.001
 cd c.TL319_t232.001
 ./case.setup
 ./case.build
