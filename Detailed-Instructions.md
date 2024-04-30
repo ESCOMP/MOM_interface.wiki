@@ -14,11 +14,11 @@
 
 *Prerequisite:* Make sure that CESM 2.0+ is already ported to your machine.
 
-MOM6 is an *optional* ocean component in CESM 2.2 and CESM 2.3, along with the primary ocean component POP2. The following instructions describe how to download a beta version of CESM2.3 with MOM6. 
+MOM6 is an *optional* ocean component in CESM 2.2 and CESM 2.3, along with the primary ocean component POP2. The following instructions describe how to download a development version of CESM2.3 with MOM6. 
 
 - Clone the CESM Github repository as follows. The specific CESM tag below includes MOM6 as an optional component.
   ```
-  git clone -b cesm2_3_beta16 https://github.com/ESCOMP/CESM.git
+  git clone -b cesm2_3_alpha17d https://github.com/ESCOMP/CESM.git
   ```
 
 - After having cloned CESM, run the ```checkout_externals``` script to download all the individual components. Note that `-o` flag instructs ```checkout_externals``` to download also the optional components including MOM6.
@@ -30,10 +30,10 @@ See the following instructions for more detailed information on how to download 
 
 # 2. Creating a MOM6 case:
 
-- Run CESM's ```create_newcase``` script to create a MOM6 case instance. The script expects the following three required arguments: `--compset`, `--res`, and `--case`. As the names suggest, `--compset` and `--res` arguments are to specify the component set and the model resolution, respectively. The third argument, `--case`, specifies the name of the case to be created. In the below example, we name our case `c.e22.CMOM.T62_t232.001`, Although any case name is acceptable, users are advised to adhere to [CESM naming conventions](http://www.cesm.ucar.edu/models/cesm2/naming_conventions.html#casenames).  Additionally, for MOM6 cases, users need to provide the `--run-unsupported` flag since MOM6 compsets are currently experimental.
+- Run CESM's ```create_newcase``` script to create a MOM6 case instance. The script expects the following three required arguments: `--compset`, `--res`, and `--case`. As the names suggest, `--compset` and `--res` arguments are to specify the component set and the model resolution, respectively. The third argument, `--case`, specifies the name of the case to be created. In the below example, we name our case `c.e22.CMOM_JRA.TL319_t232.001`, Although any case name is acceptable, users are advised to adhere to [CESM naming conventions](http://www.cesm.ucar.edu/models/cesm2/naming_conventions.html#casenames).  Additionally, for MOM6 cases, users need to provide the `--run-unsupported` flag since MOM6 compsets are currently experimental.
 
   ```
-  CESM/cime/scripts/create_newcase --res T62_t232 --compset CMOM --case c.e22.CMOM.T62_t232.001 --run-unsupported
+  CESM/cime/scripts/create_newcase --res TL319_t232 --compset CMOM_JRA --case c.e22.CMOM_JRA.TL319_t232.001 --run-unsupported
   ```
 
   Some of the other useful ```create_newcase``` options when creating a MOM6 case:
@@ -50,7 +50,7 @@ See the following instructions for more detailed information on how to download 
 - After having initialized the case, `cd` into the case root and run `./case.setup` to prepare the case for the compilation: (The above command will create `user_nl_mom` text file, which is to be used for customizing the case. More on that later...)
 
   ```
-  c.e22.CMOM.T62_t232.001
+  c.e22.CMOM_JRA.TL319_t232.001
   ./case.setup
   ```
 
