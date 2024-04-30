@@ -8,6 +8,8 @@
 | `gx1v6` | **Not Supported!** | 320 x 384 | dipole, 1-degree grid inherited from POP2. Not Supported! |
 | `tx0.25v1` | **Not Supported!** | 1440 x 1080 | tripolar, 0.25-degree grid from the MOM6 community. Not Supported! |
 
+**Note:** The `tx2_3v2` grid is our main workhorse grid and will be scientifically supported in the upcoming CESM 3.0 release. All of the remaining grids above are used for basic software testing purposes only and therefore the users should use them at their own risk.
+
 ### Resolutions:
 
 - `[ATMGRID]_[OCNGRID]`
