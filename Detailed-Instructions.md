@@ -156,6 +156,4 @@ You can place your own versions of the following four MOM6 runtime input files i
 
  **Note:** You can run `./case.setup` and `./preview_namelist` commands to generate out-of-the-box versions of these files in the run directory. You can then copy them into`SourceMod/src.mom` and edit them.
 
- See GFDL's MOM6 documentation for more information on how to prepare/edit `MOM_input`, `MOM_override`, and `input.nml`: https://mom6.readthedocs.io/en/dev-gfdl/api/generated/pages/Runtime_parameter_system.html
-
- Also see the following documentation on how to prepare/edit `diag_table`: https://mom6.readthedocs.io/en/dev-gfdl/api/generated/pages/Diagnostics.html
+ See the following documentation on how to prepare/edit `diag_table`: https://mom6.readthedocs.io/en/dev-gfdl/api/generated/pages/Diagnostics.html
