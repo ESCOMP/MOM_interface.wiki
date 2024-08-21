@@ -12,33 +12,31 @@
 
 # 1. Downloading CESM with MOM6
 
-*Prerequisite:* Make sure that CESM 2.0+ is already ported to your machine.
+*Prerequisite:* Make sure that CESM is already ported to your machine.
 
-MOM6 is an *optional* ocean component in CESM 2.2 and CESM 2.3, along with the primary ocean component POP2. The following instructions describe how to download a development version of CESM2.3 with MOM6. 
+MOM6 is included in CESM3 as the ocean component. The following instructions describe how to download an alpha version of CESM3. 
 
-- Clone the CESM Github repository as follows. The specific CESM tag below includes MOM6 as an optional component.
+- Clone a local copy of CESM as follows:
   ```
-  git clone -b cesm2_3_alpha17d https://github.com/ESCOMP/CESM.git
-  ```
+  git clone -b cesm3_0_alpha03a https://github.com/ESCOMP/CESM.git
 
-- After having cloned CESM, run the ```checkout_externals``` script to download all the individual components. Note that `-o` flag instructs ```checkout_externals``` to download also the optional components including MOM6.
-  ```
-  (cd CESM/; ./manage_externals/checkout_externals -o)
   ```
 
-See the following instructions for more detailed information on how to download CESM: https://escomp.github.io/CESM/release-cesm2/downloading_cesm.html
+- After having cloned CESM, run the ```git-fleximod ``` tool to download all of the individual CESM components:
+  ```
+  (cd CESM/; ./bin/git-fleximod update)
+  ```
 
 # 2. Creating a MOM6 case:
 
-- Run CESM's ```create_newcase``` script to create a MOM6 case instance. The script expects the following three required arguments: `--compset`, `--res`, and `--case`. As the names suggest, `--compset` and `--res` arguments are to specify the component set and the model resolution, respectively. The third argument, `--case`, specifies the name of the case to be created. In the below example, we name our case `c.e22.CMOM_JRA.TL319_t232.001`, Although any case name is acceptable, users are advised to adhere to [CESM naming conventions](http://www.cesm.ucar.edu/models/cesm2/naming_conventions.html#casenames).  Additionally, for MOM6 cases, users need to provide the `--run-unsupported` flag since MOM6 compsets are currently experimental.
+- Run CESM's ```create_newcase``` script to create a MOM6 case instance. The script expects the following three required arguments: `--compset`, `--res`, and `--case`. As the names suggest, `--compset` and `--res` arguments are to specify the component set and the model resolution, respectively. The third argument, `--case`, specifies the name of the case to be created. In the below example, we name our case `c.e22.C_JRA.TL319_t232.001`. When naming a case, users are advised to adhere to [CESM naming conventions](http://www.cesm.ucar.edu/models/cesm2/naming_conventions.html#casenames).  
 
   ```
-  CESM/cime/scripts/create_newcase --res TL319_t232 --compset CMOM_JRA --case c.e22.CMOM_JRA.TL319_t232.001 --run-unsupported
+  CESM/cime/scripts/create_newcase --res TL319_t232 --compset C_JRA --case c.e22.CMOM_JRA.TL319_t232.001
   ```
 
   Some of the other useful ```create_newcase``` options when creating a MOM6 case:
   - `--walltime`: Set the wallclock limit, e.g.,  `--walltime 01:00:00`
-  - `--driver`: e.g., `--driver mct` or `--driver nuopc`
   - `--project`: Specify a project id for the case
   - `--compiler`, e.g., `--compiler gnu`
 
@@ -50,38 +48,26 @@ See the following instructions for more detailed information on how to download 
 - After having initialized the case, `cd` into the case root and run `./case.setup` to prepare the case for the compilation: (The above command will create `user_nl_mom` text file, which is to be used for customizing the case. More on that later...)
 
   ```
-  c.e22.CMOM_JRA.TL319_t232.001
+  cd c.e22.C_JRA.TL319_t232.001
   ./case.setup
   ```
 
-- Within the case root, run ```/case.build``` to compile MOM6+CESM executable. Depending on the compset and the compiler of your choice, this step may take 5 to 10 minutes.
+- Within the case root, run ```/case.build``` to compile MOM6+CESM executable. Depending on the compset and the compiler of your choice, this step may take ~10 minutes.
 
   ```
   ./case.build
   ```
 
-  **Note:** cheyenne users need to run this command on a compute node, as follows:
-
-  ```
-  qcmd -- ./case.build
-  ```
+  **Note:** derecho users need to run this command on a compute node using the `qcmd` command.
 - Finally, submit the job to the batch queue using the `case.submit` script: 
 
   ```
   ./case.submit
   ```
 
-- **Note** for fully coupled (**BMOM**) compsets only: run the following command after setting up the case and before building it:
-
-  ```
-  ./xmlchange CLM_BLDNML_OPTS="-bgc bgc -crop -no-chk_res"
-  ```
 
   ***Locating input and output files:***
-- `MOM_RPS` module in CESM stages and places all runtime MOM6 parameter files in the run directory (`RUNDIR`). Query your run directory as follows:
-  ```
-  ./xmlquery RUNDIR
-  ```
+- `MOM_RPS` module in CESM stages and places all runtime MOM6 parameter files in the run directory (`RUNDIR`) as well as under `CaseDocs` subdirectory within your case directory.
 
 - Once the run finishes, you can access the output files in the short term archive directory if short term archiving is turned on. To find out whether short term archiving is on, run the following command in your case root.
   ```
@@ -92,8 +78,6 @@ See the following instructions for more detailed information on how to download 
   ./xmlquery DOUT_S_ROOT
   ```
   If the short term archiver is turned off, the output files are located in your case run directory along with the input files. 
-
-  **Note:** Check out the following section to get more information on MOM6 input and output files: [Understanding files located in the run directory](Resources#understanding-files-located-in-the-run-directory)
 
 # 4. Customizing MOM6 cases:
 
