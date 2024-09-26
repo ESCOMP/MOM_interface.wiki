@@ -2,7 +2,7 @@
 
 ***Downloading CESM with MOM6:*** Clone the CESM Github repository and check out the components, including MOM6, as follows. 
 ```
-git clone -b cesm3_0_alpha03a https://github.com/ESCOMP/CESM.git
+git clone -b cesm3_0_alpha03c https://github.com/ESCOMP/CESM.git
 (cd CESM/; ./bin/git-fleximod update)
 ```
 
