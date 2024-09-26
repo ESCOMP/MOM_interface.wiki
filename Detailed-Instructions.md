@@ -18,7 +18,7 @@ MOM6 is included in CESM3 as the ocean component. The following instructions des
 
 - Clone a local copy of CESM as follows:
   ```
-  git clone -b cesm3_0_alpha03a https://github.com/ESCOMP/CESM.git
+  git clone -b cesm3_0_alpha03c https://github.com/ESCOMP/CESM.git
 
   ```
 
