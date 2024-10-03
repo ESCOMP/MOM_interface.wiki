@@ -18,7 +18,7 @@ MOM6 is included in CESM3 as the ocean component. The following instructions des
 
 - Clone a local copy of CESM as follows:
   ```
-  git clone -b cesm3_0_alpha03c https://github.com/ESCOMP/CESM.git
+  git clone -b cesm3_0_alpha03d https://github.com/ESCOMP/CESM.git
 
   ```
 
@@ -29,10 +29,10 @@ MOM6 is included in CESM3 as the ocean component. The following instructions des
 
 # 2. Creating a MOM6 case:
 
-- Run CESM's ```create_newcase``` script to create a MOM6 case instance. The script expects the following three required arguments: `--compset`, `--res`, and `--case`. As the names suggest, `--compset` and `--res` arguments are to specify the component set and the model resolution, respectively. The third argument, `--case`, specifies the name of the case to be created. In the below example, we name our case `c.e22.C_JRA.TL319_t232.001`. When naming a case, users are advised to adhere to [CESM naming conventions](http://www.cesm.ucar.edu/models/cesm2/naming_conventions.html#casenames).  
+- Run CESM's ```create_newcase``` script to create a MOM6 case instance. The script expects the following three required arguments: `--compset`, `--res`, and `--case`. As the names suggest, `--compset` and `--res` arguments are to specify the component set and the model resolution, respectively. The third argument, `--case`, specifies the name of the case to be created. In the below example, we name our case `g.e22.G_JRA.TL319_t232.001`. When naming a case, users are advised to adhere to [CESM naming conventions](http://www.cesm.ucar.edu/models/cesm2/naming_conventions.html#casenames).  
 
   ```
-  CESM/cime/scripts/create_newcase --res TL319_t232 --compset C_JRA --case c.e22.CMOM_JRA.TL319_t232.001
+  CESM/cime/scripts/create_newcase --res TL319_t232 --compset G_JRA --case g.e22.G_JRA.TL319_t232.001
   ```
 
   Some of the other useful ```create_newcase``` options when creating a MOM6 case:
@@ -48,7 +48,7 @@ MOM6 is included in CESM3 as the ocean component. The following instructions des
 - After having initialized the case, `cd` into the case root and run `./case.setup` to prepare the case for the compilation: (The above command will create `user_nl_mom` text file, which is to be used for customizing the case. More on that later...)
 
   ```
-  cd c.e22.C_JRA.TL319_t232.001
+  cd g.e22.G_JRA.TL319_t232.001
   ./case.setup
   ```
 
