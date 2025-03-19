@@ -30,9 +30,11 @@
 | `C` | MOM6 only | CORE2 NYF | ```T62_t232```, ```T62_t025``` |
 | `C_IAF` | MOM6 only | CORE2 IAF | ```T62_t232``` ```T62_t025``` |
 | `C_JRA` | MOM6 only | JRA-55  | ```TL319_t232```|
+| `C_JRA_RYF` | MOM6 only | JRA-55  | ```TL319_t232```|
 | `CW_JRA` | MOM6 and WW3 only | JRA-55  | ```TL319_t232_wg37```|
 | `G` | MOM6 and CICE only | CORE2 NYF | ```T62_t232``` ```T62_t025``` |
 | `G_IAF` | MOM6 and CICE only | CORE2 IAF | ```T62_t232```, ```T62_t025``` |
 | `G_JRA` | MOM6 and CICE only | JRA-55 | ```TL319_t232```|
+| `G_JRA_RYF` | MOM6 and CICE only | JRA-55 | ```TL319_t232```|
 | `GW_JRA` | MOM6, CICE and WW3 only | JRA-55 | ```TL319_t232_wg37```|
 | `BLT1850` | Fully Coupled | n/a | ```ne30pg3_t232```|
